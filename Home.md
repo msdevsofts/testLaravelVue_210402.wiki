@@ -40,3 +40,23 @@ Finally, build to use:
 ~~~sh
 npm install && npm run dev
 ~~~
+
+# Troubleshooting
+## Build Error
+### Lifecycle Error
+~~~
+13 verbose stack Error: @ dev: `npm run development`
+13 verbose stack Exit status 1
+13 verbose stack     at EventEmitter.<anonymous> (/usr/lib/node_modules/npm/node_modules/npm-lifecycle/index.js:332:16)
+13 verbose stack     at EventEmitter.emit (events.js:314:20)
+13 verbose stack     at ChildProcess.<anonymous> (/usr/lib/node_modules/npm/node_modules/npm-lifecycle/lib/spawn.js:55:14)
+13 verbose stack     at ChildProcess.emit (events.js:314:20)
+13 verbose stack     at maybeClose (internal/child_process.js:1022:16)
+13 verbose stack     at Process.ChildProcess._handle.onexit (internal/child_process.js:287:5)
+~~~
+
+If you got the above error, you can fix it by the following steps:
+
+1. Restart Docker Desktop
+1. Run `docker-compose up -d`
+1. Run `npm run dev` again
